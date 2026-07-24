@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Lost & Found Portal</title>
+    <style>
+        /* Base Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Main Container for Auth Form */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            background-color: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Tab Buttons (Login vs Sign Up) */
+        .tab-header {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            background-color: #fcfcfc;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #7f8c8d;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            background-color: white;
+        }
+
+        /* Form Styling */
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1a252f;
+        }
+
+        .helper-text {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+
+        .helper-text a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>🔍 Lost & Found Portal</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="report.html">Report Item</a>
+            <a href="items.html">Browse Items</a>
+            <a href="login.html">Login / Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Main Auth Section -->
+    <div class="main-content">
+        <div class="auth-card">
+            
+            <!-- Tabs -->
+            <div class="tab-header">
+                <button class="tab-btn active" id="loginTabBtn" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" id="signupTabBtn" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <div class="form-content">
+                
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" placeholder="e.g., student@college.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login to Portal</button>
+
+                    <div class="helper-text">
+                        Don't have an account? <a onclick="switchTab('signup')">Create one now</a>
+                    </div>
+                </form>
+
+                <!-- SIGN UP FORM (Hidden by default) -->
+                <form id="signupForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="e.g., Rahul Sharma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" placeholder="e.g., student@college.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Create Password</label>
+                        <input type="password" id="signup-password" placeholder="At least 6 characters" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" placeholder="Re-enter your password" required minlength="6">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+
+                    <div class="helper-text">
+                        Already have an account? <a onclick="switchTab('login')">Login here</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        &copy; 2026 Lost & Found Portal. All rights reserved.
+    </footer>
+
+    <!-- JavaScript for Authentication & Tabs -->
+    <script>
+        // 1. Tab Switching Logic
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginBtn = document.getElementById('loginTabBtn');
+            const signupBtn = document.getElementById('signupTabBtn');
+
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                signupBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+            }
+        }
+
+        // 2. Initialize Default User (So you can test login immediately)
+        function initDefaultUser() {
+            let users = JSON.parse(localStorage.getItem('khoj_users')) || [];
+            if (users.length === 0) {
+                users.push({
+                    name: "Test Student",
+                    email: "test@college.edu",
+                    password: "password123"
+                });
+                localStorage.setItem('khoj_users', JSON.stringify(users));
+            }
+        }
+        initDefaultUser();
+
+        // 3. Handle Sign Up Form Submission
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords match nahi kar rahe hain! (Passwords do not match)");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('khoj_users')) || [];
+
+            // Check if user already exists
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                alert("Is email se pehle hi account bana hua hai! (Email already registered)");
+                return;
+            }
+
+            // Save new user
+            const newUser = { name, email, password };
+            users.push(newUser);
+            localStorage.setItem('khoj_users', JSON.stringify(users));
+
+            // Log user in automatically
+            localStorage.setItem('khoj_current_user', JSON.stringify(newUser));
+
+            alert("Account successfully ban gaya! Welcome, " + name + "!");
+            window.location.replace('index.html'); // Redirect to home
+        });
+
+        // 4. Handle Login Form Submission
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            let users = JSON.parse(localStorage.getItem('khoj_users')) || [];
+
+            // Match email and password
+            const validUser = users.find(u => u.email === email && u.password === password);
+
+            if (validUser) {
+                localStorage.setItem('khoj_current_user', JSON.stringify(validUser));
+                alert("Welcome back, " + validUser.name + "!");
+                window.location.replace('index.html'); // Redirect to home
+            } else {
+                alert("Galat Email ya Password! (Invalid email or password). Try: test@college.edu / password123");
+            }
+        });
+    </script>
+</body>
+</html>

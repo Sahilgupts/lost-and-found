@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Lost & Found Portal</title>
+    <style>
+        /* Base Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Banner Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+            color: #ecf0f1;
+        }
+
+        /* Call to Action (CTA) Buttons */
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-lost {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        .btn-found {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-browse {
+            background-color: white;
+            color: #2c3e50;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .how-it-works h3 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .step-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .step-card h4 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>🔍 Lost & Found Portal</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="report.html">Report Item</a>
+            <a href="items.html">Browse Items</a>
+            <a href="login.html">Login / Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <h2>Lost Something? Found Something?</h2>
+        <p>We connect people who have lost their valuable belongings with the kind hearts who find them across the campus and city.</p>
+        
+        <div class="cta-buttons">
+            <a href="report.html" class="btn btn-lost">😔 I Lost Something</a>
+            <a href="report.html" class="btn btn-found">😃 I Found Something</a>
+            <a href="items.html" class="btn btn-browse">📋 Browse All Items</a>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <h3>How Our Portal Works</h3>
+        <div class="steps-container">
+            
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-icon">📝</div>
+                <h4>1. Submit a Report</h4>
+                <p>Fill out a quick form with the item's description, location, date, and your contact details.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-icon">🔍</div>
+                <h4>2. Search & Connect</h4>
+                <p>Browse through reported items using smart category filters and directly contact the finder or owner.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-icon">🤝</div>
+                <h4>3. Recover & Celebrate</h4>
+                <p>Meet safely, verify the item ownership, return the belonging, and mark the item as solved!</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        &copy; 2026 Lost & Found Portal. All rights reserved. | Built with ❤️ to help people.
+    </footer>
+<!-- Global Navigation & Logout Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Check if user is logged in
+            const currentUser = JSON.parse(localStorage.getItem('khoj_current_user'));
+            const navLinks = document.querySelector('.nav-links');
+
+            if (currentUser && navLinks) {
+                // 2. Find the "Login / Sign Up" link
+                const loginLink = navLinks.querySelector('a[href="login.html"]');
+                
+                if (loginLink) {
+                    // 3. Replace it with User's Name and a Logout Button
+                    loginLink.outerHTML = `
+                        <span style="color: #f1c40f; margin-left: 20px; font-weight: bold;">👤 ${currentUser.name}</span>
+                        <a href="#" onclick="logoutUser()" style="color: #e74c3c; margin-left: 15px; text-decoration: underline;">Logout</a>
+                    `;
+                }
+            }
+        });
+
+        // 4. Logout Function
+        function logoutUser() {
+            if (confirm("Kya aap logout karna chahte hain? (Are you sure you want to logout?)")) {
+                localStorage.removeItem('khoj_current_user');
+                alert("Aap successfully logout ho gaye hain!");
+                window.location.reload(); // Refresh page to reset navbar
+            }
+        }
+    </script>
+
+</body>
+</html>
